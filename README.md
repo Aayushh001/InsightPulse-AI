@@ -1,13 +1,21 @@
-# InsightPulse — End-to-End Business Analytics Platform
+# InsightPulse AI — Full-Stack Business Analytics Platform
 
-> A production-quality data analytics portfolio project demonstrating the full analytics engineering lifecycle:
-> raw data → Python ETL → PostgreSQL → SQL Analytics → Power BI Dashboard
+\<p align="center">
+&#x20; \<strong>Transforming raw e-commerce data into actionable business intelligence.\</strong>
+\</p>
 
-![Python](https://img.shields.io/badge/Python-3.14-blue?logo=python)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql)
-![Pandas](https://img.shields.io/badge/Pandas-3.0-150458?logo=pandas)
-![Docker](https://img.shields.io/badge/Docker-28.5-2496ED?logo=docker)
-![Tests](https://img.shields.io/badge/Tests-51%20passing-brightgreen)
+\<p align="center">
+&#x20; A full-stack analytics platform combining Python, PostgreSQL, FastAPI, React, TypeScript, and AI-powered business insights.
+\</p>
+
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Python-Analytics-blue?logo=python](https://img.shields.io/badge/Python-Analytics-blue?logo=python)" />
+&#x20; \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)" />
+&#x20; \<img src="[https://img.shields.io/badge/React-Frontend-61DAFB?logo=react](https://img.shields.io/badge/React-Frontend-61DAFB?logo=react)" />
+&#x20; \<img src="[https://img.shields.io/badge/TypeScript-Frontend-3178C6?logo=typescript](https://img.shields.io/badge/TypeScript-Frontend-3178C6?logo=typescript)" />
+&#x20; \<img src="[https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql)" />
+&#x20; \<img src="[https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker](https://img.shields.io/badge/Docker-Containerization-2496ED?logo=docker)" />
+\</p>
 
 ---
 
@@ -15,507 +23,453 @@
 
 1. [Project Overview](#1-project-overview)
 2. [Business Problem](#2-business-problem)
-3. [Architecture](#3-architecture)
-4. [Dataset](#4-dataset)
-5. [Data Model](#5-data-model)
-6. [Tech Stack](#6-tech-stack)
-7. [Pipeline](#7-pipeline)
-8. [Data Cleaning](#8-data-cleaning)
-9. [SQL Analysis](#9-sql-analysis)
-10. [Python EDA](#10-python-eda)
-11. [RFM Analysis](#11-rfm-analysis)
-12. [Power BI Dashboard](#12-power-bi-dashboard)
-13. [DAX Measures](#13-dax-measures)
-14. [Data Quality](#14-data-quality)
-15. [Business Insights](#15-business-insights)
-16. [Running Locally](#16-running-locally)
-17. [Project Structure](#17-project-structure)
-18. [Future Improvements](#18-future-improvements)
+3. [Platform Features](#3-platform-features)
+4. [Dashboard Preview](#4-dashboard-preview)
+5. [System Architecture](#5-system-architecture)
+6. [Dataset](#6-dataset)
+7. [Database Design](#7-database-design)
+8. [Technology Stack](#8-technology-stack)
+9. [Backend API](#9-backend-api)
+10. [AI Copilot](#10-ai-copilot)
+11. [Project Structure](#11-project-structure)
+12. [Getting Started](#12-getting-started)
+13. [Environment Configuration](#13-environment-configuration)
+14. [Future Improvements](#14-future-improvements)
 
 ---
 
 ## 1. Project Overview
 
-**InsightPulse** is a fully implemented, end-to-end business analytics platform built on real e-commerce transaction data. It demonstrates the complete analytical engineering lifecycle — from raw data ingestion and cleaning, through PostgreSQL storage and SQL analytics, to a production-ready Power BI dashboard with DAX measures.
+**InsightPulse AI** is a full-stack business analytics platform designed to transform e-commerce transaction data into meaningful business insights.
 
-**Skills Demonstrated:**
-- Python data engineering (pandas, SQLAlchemy, psycopg)
-- Data cleaning and validation pipelines
-- Star schema relational modeling
-- Advanced SQL (CTEs, window functions, RANK, LAG, NTILE)
-- Customer analytics and RFM segmentation
-- Time-series analysis and growth calculations
-- Power BI data modeling and DAX
-- Docker-based infrastructure
-- pytest-based data quality testing
+The platform combines a Python-based data processing pipeline, PostgreSQL analytical database, FastAPI backend, and an interactive React dashboard.
+
+It provides a centralized environment for monitoring business performance, exploring revenue trends, understanding customer behavior, evaluating product performance, and analyzing regional sales.
+
+An AI Copilot integration is also included to support natural-language business questions.
+
+### What makes InsightPulse AI different?
+
+Instead of building a standalone dashboard, this project brings together multiple layers of a modern analytics application:
+
+- Data processing and analytical modeling
+- Relational database design
+- REST API development
+- Interactive business intelligence dashboards
+- AI integration for natural-language analysis
+- Containerized database infrastructure
 
 ---
 
 ## 2. Business Problem
 
-An e-commerce company (UK-based, international shipping) wants to transform raw transactional data into business intelligence. Management needs to understand:
+E-commerce businesses generate large volumes of transactional data, but raw data alone does not provide meaningful business intelligence.
 
-| Question | Analysis Type |
-|---------|--------------|
-| How is revenue trending? | Time-series |
-| Which regions drive most revenue? | Geographic |
-| Which products perform best/worst? | Product analytics |
-| Who are the best customers? | Customer analytics |
-| How many customers return? | Retention |
-| What are customer spending patterns? | RFM segmentation |
+Business teams need answers to questions such as:
 
----
+| Business Question                                  | Analytics Area        |
+| -------------------------------------------------- | --------------------- |
+| How is revenue changing over time?                 | Revenue Intelligence  |
+| Which products generate the most revenue?          | Product Performance   |
+| Which customers contribute the most value?         | Customer Intelligence |
+| Which countries generate the most sales?           | Regional Analytics    |
+| How are customer segments distributed?             | RFM Analysis          |
+| What insights can be extracted from business data? | AI Copilot            |
 
-## 3. Architecture
-
-```
-Raw Excel Data (UCI Online Retail II)
-        │
-        ▼
-┌──────────────┐
-│   Python     │  src/ingestion/loader.py
-│  Ingestion   │  Downloads + loads both sheets
-└──────────────┘
-        │
-        ▼
-┌──────────────┐
-│   Python     │  src/cleaning/cleaner.py
-│  Cleaning    │  5 documented cleaning steps
-└──────────────┘
-        │
-        ▼
-┌──────────────┐
-│  Validation  │  src/validation/validator.py
-│   Checks     │  9 automated checks
-└──────────────┘
-        │
-        ▼
-┌──────────────┐
-│  Transform   │  src/transformation/transformer.py
-│  Star Schema │  dim/fact + RFM
-└──────────────┘
-        │
-        ▼
-┌──────────────┐
-│  PostgreSQL  │  docker-compose.yml
-│   (Docker)   │  Star schema tables + analytical views
-└──────────────┘
-        │
-        ▼
-┌──────────────┐
-│  SQL Queries │  database/queries/ (7 files)
-│  & Views     │  Advanced SQL analysis
-└──────────────┘
-        │
-        ▼
-┌──────────────┐
-│   Power BI   │  powerbi/ (measures + setup guide)
-│  Dashboard   │  6 dashboard pages
-└──────────────┘
-```
+InsightPulse AI aims to make these insights accessible through a centralized analytics application.
 
 ---
 
-## 4. Dataset
+## 3. Platform Features
 
-**Source:** [UCI Online Retail II Dataset](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
-**License:** Creative Commons Attribution 4.0 International (CC BY 4.0)
-**Citation:** Dua, D. and Graff, C. (2019). UCI Machine Learning Repository. Irvine, CA: University of California, School of Information and Computer Science.
+### Business Overview
 
-| Attribute | Value |
-|-----------|-------|
-| Format | Excel (.xlsx) — 2 sheets |
-| Raw Rows | 1,067,371 |
-| Columns | 8 |
-| Date Range | December 2009 — December 2011 |
-| Domain | UK-based e-commerce, international shipping |
-| Currency | GBP (£) |
+A centralized view of key business performance indicators:
 
-### Raw Columns
+- Total Revenue
+- Total Orders
+- Total Customers
+- Total Products
+- Units Sold
 
-| Column | Renamed | Type | Notes |
-|--------|---------|------|-------|
-| Invoice | invoice_no | string | 'C' prefix = cancellation |
-| StockCode | stock_code | string | Product identifier |
-| Description | description | string | Product name |
-| Quantity | quantity | int | Units per line item |
-| InvoiceDate | invoice_date | datetime | Transaction timestamp |
-| Price | unit_price | float | Price per unit in GBP |
-| Customer ID | customer_id | int | NaN = guest/anonymous |
-| Country | country | string | Customer's country |
+### Revenue Intelligence
 
-> **Note:** No category column exists. Proxy categories are derived from description keywords.
+Analyze revenue performance through monthly trends, revenue distribution, and order metrics.
 
----
+### Customer Intelligence
 
-## 5. Data Model
+Explore customer behavior using RFM-based segmentation and customer spending analysis.
 
-```
-              dim_customer
-              (customer_id PK)
-                    │
-                    │ FK
-                    │
-dim_product ────fact_sales──── dim_date
-(stock_code PK)    │           (date_id PK)
-                   │ FK
-                   │
-              dim_region
-              (region_id PK)
-                   │
-              rfm_analysis
-              (customer_id FK)
-```
+### Product Performance
 
-### Tables
+Identify high-performing products and compare product-level revenue and sales volume.
 
-| Table | Rows | Description |
-|-------|------|-------------|
-| `fact_sales` | ~793,609 | One row per invoice line item |
-| `dim_date` | ~762 | One row per calendar date |
-| `dim_customer` | ~5,878 | One row per customer |
-| `dim_product` | ~4,630 | One row per stock code |
-| `dim_region` | ~40 | One row per country |
-| `rfm_analysis` | ~5,878 | RFM scores per customer |
+### Regional Analytics
 
-*(Row counts are from the actual processed dataset)*
+Understand sales distribution across countries and identify important regional contributors.
+
+### AI Copilot
+
+An AI integration designed to support natural-language business questions and generate contextual responses.
+
+### Reports
+
+A dedicated section for business reporting and analytical summaries.
 
 ---
 
-## 6. Tech Stack
+## 4. Dashboard Preview
 
-| Technology | Purpose | Version |
-|-----------|---------|---------|
-| Python | ETL, analytics, EDA | 3.14 |
-| pandas | Data manipulation | 3.0 |
-| NumPy | Numerical operations | 2.4 |
-| SQLAlchemy | Database ORM/connector | 2.0 |
-| psycopg | PostgreSQL driver | 3.3 |
-| matplotlib | Charts and EDA | 3.11 |
-| PostgreSQL | Analytical database | 16 |
-| Docker | PostgreSQL container | 28.5 |
-| pytest | Data validation tests | 9.1 |
-| Power BI Desktop | Dashboard & DAX | Latest |
-| Jupyter | Interactive exploration | 7.6 |
+The platform is designed around a modern dark-themed analytics interface.
+
+![InsightPulse AI Dashboard](screenshots/insightpulse-dashboard.png)
+
+_Illustrative dashboard design preview. This image is a design concept, not a screenshot of live application data._
 
 ---
 
-## 7. Pipeline
+## 5. System Architecture
 
-The pipeline runs in a single command:
+InsightPulse AI follows a layered architecture that separates data processing, storage, backend services, and frontend presentation.
 
-```bash
-python run_pipeline.py           # Full pipeline with PostgreSQL
-python run_pipeline.py --skip-db # Skip DB load (offline mode)
-```
-
-### Steps
-
-| Step | Module | Description |
-|------|--------|-------------|
-| 1. Ingestion | `src/ingestion/loader.py` | Download dataset, load both sheets |
-| 2. Cleaning | `src/cleaning/cleaner.py` | 5 documented cleaning operations |
-| 3. Validation | `src/validation/validator.py` | 9 automated quality checks |
-| 4. Transformation | `src/transformation/transformer.py` | Build star schema + RFM |
-| 5. DB Load | `src/database/loader.py` | Load to PostgreSQL |
-| 6. SQL Views | `database/analytical_views.sql` | Create analytical views |
-| 7. Reports | `src/validation/report_generator.py` | Generate quality + insights reports |
-
----
-
-## 8. Data Cleaning
-
-See [`reports/data_quality_report.md`](reports/data_quality_report.md) for the full report.
-
-### Operations Applied
-
-| Operation | Rows Removed | Justification |
-|-----------|-------------|---------------|
-| Remove null Customer ID | 243,007 | Cannot attribute transactions without customer |
-| Remove cancellations (C prefix) | 18,744 | Voided orders; excluded from revenue analysis |
-| Remove quantity ≤ 0 | 0 | None found after cancellations removed |
-| Remove price ≤ 0 | 71 | Free samples / corrections |
-| Remove exact duplicates | 11,940 | Data entry duplicates |
-| **Total removed** | **273,762** | **25.7% of raw data** |
-| **Clean rows** | **793,609** | **74.3% retained** |
-
----
-
-## 9. SQL Analysis
-
-The SQL query library (`database/queries/`) covers:
-
-| File | Queries |
-|------|---------|
-| `revenue.sql` | Total revenue, MoM/YoY growth, rolling averages, cumulative revenue |
-| `customers.sql` | Segments, new vs returning, CLV quartiles, frequency distribution |
-| `products.sql` | Top/bottom products, Pareto analysis, slow movers |
-| `regions.sql` | Revenue by country, AOV by country, YoY regional growth |
-| `retention.sql` | Repeat rate, cohort analysis, RFM segments |
-| `profitability.sql` | AOV trends, revenue concentration, price tiers |
-| `categories.sql` | Keyword-based proxy categories, seasonality |
-| `rfm.sql` | RFM segments, Champions, At-Risk deep-dives |
-
-### Advanced SQL Demonstrated
-
-```sql
--- Running total + MoM growth + 3-month rolling average
-WITH monthly AS (
-    SELECT d.year, d.month, SUM(f.revenue) AS monthly_revenue
-    FROM fact_sales f JOIN dim_date d ON f.date_id = d.date_id
-    GROUP BY d.year, d.month
-)
-SELECT *,
-    LAG(monthly_revenue) OVER (ORDER BY year, month) AS prev_revenue,
-    AVG(monthly_revenue) OVER (ORDER BY year, month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS rolling_3m,
-    SUM(monthly_revenue) OVER (ORDER BY year, month) AS cumulative_revenue
-FROM monthly;
-```
-
-Functions used: `LAG()`, `RANK()`, `ROW_NUMBER()`, `NTILE()`, `PERCENT_RANK()`, `SUM() OVER()`, `AVG() OVER()`, `COUNT() OVER()`, CTEs, `HAVING`, `CASE`, date functions.
-
----
-
-## 10. Python EDA
-
-Charts generated by `src/eda/eda_analysis.py` and saved to `screenshots/`:
-
-| Chart | File |
-|-------|------|
-| Monthly Revenue Trend | `01_monthly_revenue.png` |
-| Revenue by Country (Top 10) | `02_revenue_by_country.png` |
-| Top 15 Products by Revenue | `03_top_products.png` |
-| Customer Segment Analysis | `04_customer_segments.png` |
-| RFM Segment Distribution | `05_rfm_segments.png` |
-| Pareto Curve | `06_pareto_curve.png` |
-| Monthly Order Volume | `07_monthly_orders.png` |
-| Customer Revenue Distribution | `08_customer_revenue_dist.png` |
-
-Run:
-```bash
-python src/eda/eda_analysis.py
+```text
+              E-Commerce Dataset
+               UCI Online Retail II
+                       |
+                       v
+             Python Data Processing
+             ├── Data Ingestion
+             ├── Cleaning
+             └── Transformation
+                       |
+                       v
+              Analytical Data Model
+              ├── Fact Sales
+              ├── Dimension Tables
+              └── RFM Analysis
+                       |
+                       v
+                  PostgreSQL
+                 Docker Container
+                       |
+                       v
+                 FastAPI Backend
+                 ├── Database Layer
+                 ├── Overview API
+                 ├── Revenue API
+                 ├── Customer API
+                 ├── Product API
+                 ├── Regional API
+                 └── AI Copilot API
+                       |
+                       v
+             React + TypeScript Frontend
+                 ├── Business Overview
+                 ├── Revenue Intelligence
+                 ├── Customer Intelligence
+                 ├── Product Performance
+                 ├── Regional Analytics
+                 ├── AI Copilot
+                 └── Reports
+                       |
+                       v
+               Business Insights
 ```
 
 ---
 
-## 11. RFM Analysis
+## 6. Dataset
 
-RFM (Recency, Frequency, Monetary) analysis is implemented in `src/transformation/transformer.py`.
+**Dataset:** [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
 
-**Methodology:**
-- **Reference date**: `max(invoice_date) + 1 day` = 2011-12-10
-- **Scoring**: Quintile-based (5 = best), using `pd.qcut` with `duplicates='drop'`
-- **Recency**: Days since last purchase (lower = better = higher score)
-- **Frequency**: Unique invoices (higher = better = higher score)
-- **Monetary**: Total revenue (higher = better = higher score)
+The project uses historical e-commerce transaction data from a UK-based online retailer with international customers.
 
-**Segments:**
+| Attribute        | Details                         |
+| ---------------- | ------------------------------- |
+| Source           | UCI Machine Learning Repository |
+| Format           | Excel                           |
+| Original Records | 1,067,371                       |
+| Columns          | 8                               |
+| Date Range       | December 2009 – December 2011   |
+| Business Domain  | E-commerce                      |
+| Currency         | GBP                             |
 
-| Segment | Criteria |
-|---------|---------|
-| Champions | R≥4, F≥4, M≥4 |
-| Loyal Customers | R≥3, F≥3 |
-| Potential Loyalists | R≥3, F≤2 |
-| At Risk | R≤2, F≥3 |
-| Lost Customers | All others |
+### Analytical Data
 
-> **Disclaimer:** These thresholds are documented assumptions, not objectively correct boundaries.
+The processed dataset contains approximately:
 
----
-
-## 12. Power BI Dashboard
-
-The dashboard cannot be scripted but all required assets are provided.
-
-### Pages
-
-| Page | Focus |
-|------|-------|
-| Executive Overview | KPIs + Revenue trend + Top regions |
-| Sales Analytics | Monthly revenue, MoM growth, AOV |
-| Customer Analytics | Segments, repeat rate, new vs returning |
-| Product & Category | Top products, slow movers, Pareto |
-| Regional Analytics | Revenue by country, regional growth |
-| RFM Analysis | Segments, Champions, At-Risk |
-
-### Setup
-See [`powerbi/dashboard_setup.md`](powerbi/dashboard_setup.md) for step-by-step instructions.
+| Dataset              | Records |
+| -------------------- | ------: |
+| Cleaned Transactions | 793,610 |
+| Fact Sales           | 793,609 |
+| Customers            |   5,878 |
+| Products             |   4,631 |
+| Dates                |     604 |
+| Regions              |      41 |
+| RFM Analysis         |   5,878 |
 
 ---
 
-## 13. DAX Measures
+## 7. Database Design
 
-See [`powerbi/measures.md`](powerbi/measures.md) for all measures.
+PostgreSQL is used as the primary analytical database.
 
-Key measures include:
-- `Total Revenue`, `Total Orders`, `Total Customers`, `Average Order Value`
-- `Revenue Previous Month`, `Revenue MoM %`, `Revenue YoY %`
-- `Cumulative Revenue`, `Rolling 3M Avg Revenue`
-- `Repeat Customer Rate %`, `Champions`, `At Risk Customers`
+The database follows a dimensional modeling approach with fact and dimension tables.
 
-> **Note:** Profit and Profit Margin cannot be calculated — the dataset has no cost data.
+### Core Tables
 
----
+| Table          | Purpose                             |
+| -------------- | ----------------------------------- |
+| `fact_sales`   | Transaction-level sales information |
+| `dim_customer` | Customer attributes                 |
+| `dim_product`  | Product information                 |
+| `dim_date`     | Date dimensions                     |
+| `dim_region`   | Country and regional information    |
+| `rfm_analysis` | Customer segmentation metrics       |
 
-## 14. Data Quality
-
-See [`reports/data_quality_report.md`](reports/data_quality_report.md) for the full report.
-
-**Summary:**
-
-| Metric | Value |
-|--------|-------|
-| Raw Rows | 1,067,371 |
-| Clean Rows | 793,609 |
-| Retention Rate | 74.3% |
-| Validation Checks | 9/9 passing |
-| Test Coverage | 51 tests passing |
+The database is hosted in a Docker container for consistent local development.
 
 ---
 
-## 15. Business Insights
+## 8. Technology Stack
 
-See [`reports/business_insights.md`](reports/business_insights.md) for actual findings.
-
-**Key findings** (computed from actual data):
-- UK dominates revenue (>80% of total)
-- Strong repeat customer rate (majority of customers purchase more than once)
-- Top products follow Pareto: ~20% of products generate 80% of revenue
-- High-Value customer segment drives disproportionate share of revenue
-- RFM reveals actionable cohorts: Champions, At-Risk, Lost Customers
-
----
-
-## 16. Running Locally
-
-### Prerequisites
-- Python 3.10+
-- Docker Desktop (for PostgreSQL)
-- Power BI Desktop (for dashboard)
-
-### Setup
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/UmangBandil/InsightPulse.git
-cd InsightPulse
-
-# 2. Install Python dependencies
-pip install -r requirements.txt
-
-# 3. Set up environment variables
-cp .env.example .env
-# Edit .env if needed (default values work with docker-compose)
-
-# 4. Start PostgreSQL
-docker-compose up -d
-
-# 5. Run the pipeline
-python run_pipeline.py
-
-# 6. (Optional) Skip DB if Docker not available
-python run_pipeline.py --skip-db
-
-# 7. Generate EDA charts
-python src/eda/eda_analysis.py
-
-# 8. Run tests
-python -m pytest tests/ -v
-```
-
-### Connect Power BI
-1. Open Power BI Desktop
-2. Get Data → PostgreSQL (or CSV from `data/processed/`)
-3. Follow instructions in [`powerbi/dashboard_setup.md`](powerbi/dashboard_setup.md)
+| Layer                 | Technologies           |
+| --------------------- | ---------------------- |
+| Programming Language  | Python                 |
+| Data Processing       | Pandas, NumPy          |
+| Database              | PostgreSQL             |
+| Database Connectivity | SQLAlchemy, Psycopg    |
+| Backend Framework     | FastAPI                |
+| Frontend Framework    | React                  |
+| Frontend Language     | TypeScript             |
+| Build Tool            | Vite                   |
+| Visualization         | Recharts               |
+| API Communication     | Axios, REST APIs       |
+| AI Integration        | OpenAI API             |
+| Infrastructure        | Docker, Docker Compose |
+| Version Control       | Git, GitHub            |
 
 ---
 
-## 17. Project Structure
+## 9. Backend API
 
-```
-InsightPulse/
+The backend is developed using FastAPI and provides REST endpoints for analytics and AI functionality.
+
+### Analytics Endpoints
+
+| Method | Endpoint                              | Description                   |
+| ------ | ------------------------------------- | ----------------------------- |
+| GET    | `/health`                             | Backend health check          |
+| GET    | `/health/db`                          | Database connectivity check   |
+| GET    | `/api/v1/analytics/overview`          | Business overview metrics     |
+| GET    | `/api/v1/analytics/monthly-revenue`   | Monthly revenue analysis      |
+| GET    | `/api/v1/analytics/regions`           | Regional performance          |
+| GET    | `/api/v1/analytics/top-products`      | Top-performing products       |
+| GET    | `/api/v1/analytics/customer-segments` | RFM customer segments         |
+| POST   | `/api/v1/ai/ask`                      | Natural-language AI questions |
+
+Interactive API documentation is available through Swagger UI:
+
+`http://127.0.0.1:8000/docs`
+
+---
+
+## 10. AI Copilot
+
+InsightPulse AI includes an OpenAI-powered backend integration designed to answer business-related questions.
+
+The AI service can be configured using an OpenAI API key.
+
+Example questions:
+
+- What are the major business performance indicators?
+- Which areas of the business should be investigated?
+- How can customer segmentation support business decisions?
+- What insights can be drawn from sales performance?
+
+**Note:** The backend supports demo mode when an API key is not configured. Live AI responses require a valid OpenAI API key. The natural-language interface and its complete integration are still under development.
+
+---
+
+## 11. Project Structure
+
+```text
+InsightPulse-main/
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── ai.py
+│   │   │   └── analytics.py
+│   │   ├── core/
+│   │   │   └── database.py
+│   │   ├── services/
+│   │   │   └── openai_service.py
+│   │   └── main.py
+│   └── tests/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   └── dashboard/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── types/
+│   │   ├── App.tsx
+│   │   ├── App.css
+│   │   └── index.css
+│   ├── package.json
+│   └── vite.config.ts
 │
 ├── data/
-│   ├── raw/                    # Raw dataset (not modified)
-│   ├── processed/              # Cleaned + transformed CSVs
-│   └── exports/                # Power BI export files
+│   ├── raw/
+│   └── processed/
 │
 ├── database/
-│   ├── schema.sql              # Star schema DDL
-│   ├── staging.sql             # Staging table DDL
-│   ├── transformations.sql     # SQL transformation reference
-│   ├── analytical_views.sql    # 6 analytical views
-│   └── queries/
-│       ├── revenue.sql
-│       ├── customers.sql
-│       ├── products.sql
-│       ├── regions.sql
-│       ├── retention.sql
-│       ├── profitability.sql
-│       ├── categories.sql
-│       └── rfm.sql
+│   ├── schema.sql
+│   ├── staging.sql
+│   ├── transformations.sql
+│   └── analytical_views.sql
+│
+├── scripts/
+│   └── load_processed_data.py
 │
 ├── src/
-│   ├── ingestion/loader.py     # Dataset download + load
-│   ├── cleaning/cleaner.py     # Data cleaning pipeline
-│   ├── transformation/
-│   │   └── transformer.py      # Star schema + RFM builder
-│   ├── database/loader.py      # PostgreSQL loader
-│   ├── validation/
-│   │   ├── validator.py        # 9 validation checks
-│   │   ├── report_generator.py # Data quality report
-│   │   └── insights_generator.py # Business insights report
-│   ├── eda/eda_analysis.py     # 8 EDA charts
-│   ├── utils/config.py         # Config + logging
-│   └── pipeline.py             # Main orchestrator
+│   ├── database/
+│   ├── pipeline.py
+│   └── utils/
 │
-├── notebooks/
-│   └── exploratory_analysis.ipynb
+├── screenshots/
+│   └── insightpulse-dashboard.png
 │
-├── powerbi/
-│   ├── measures.md             # All DAX measures documented
-│   └── dashboard_setup.md      # Step-by-step setup guide
-│
-├── reports/
-│   ├── data_quality_report.md  # Auto-generated quality report
-│   └── business_insights.md    # Auto-generated insights report
-│
-├── tests/
-│   ├── test_cleaning.py        # 10 tests
-│   ├── test_validation.py      # 10 tests
-│   ├── test_transformations.py # 21 tests
-│   └── test_metrics.py         # 10 tests
-│
-├── screenshots/                # EDA charts (generated)
-│
-├── .env.example                # Environment variable template
-├── .gitignore
-├── docker-compose.yml          # PostgreSQL container
+├── docker-compose.yml
 ├── requirements.txt
-├── run_pipeline.py             # Entry point
+├── .env.example
+├── .gitignore
+├── run_pipeline.py
 └── README.md
 ```
 
 ---
 
-## 18. Future Improvements
+## 12. Getting Started
 
-| Improvement | Effort | Impact |
-|-------------|--------|--------|
-| Add cost/margin data for profitability analysis | Medium | High |
-| ML-based product category classification | High | Medium |
-| Real-time data ingestion via Kafka | High | High |
-| Automated dashboard refresh via Power BI API | Medium | Medium |
-| dbt for SQL transformations | Medium | Medium |
-| Apache Airflow for pipeline orchestration | High | High |
-| Customer churn prediction model | High | High |
-| A/B testing analysis module | Medium | Medium |
-| Add discounts column analysis if data updated | Low | Medium |
+### Prerequisites
+
+- Python
+- Node.js and npm
+- Docker Desktop
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Aayushh001/InsightPulse-AI.git
+cd InsightPulse-AI
+```
+
+### 2. Create and activate a Python environment
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3. Install Python dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+```bash
+cp .env.example .env
+```
+
+Update the environment variables if your local database configuration differs.
+
+### 5. Start PostgreSQL
+
+```bash
+docker compose up -d
+```
+
+### 6. Start the FastAPI backend
+
+From the project root:
+
+```bash
+uvicorn backend.app.main:app --reload
+```
+
+Backend:
+
+`http://127.0.0.1:8000`
+
+Swagger documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 7. Start the React frontend
+
+Open a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend:
+
+`http://localhost:5173`
 
 ---
 
-## References
+## 13. Environment Configuration
 
-- Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D
-- Kimball, R., & Ross, M. (2013). The Data Warehouse Toolkit (3rd ed.). Wiley.
-- RFM Analysis: Hughes, A.M. (1994). Strategic Database Marketing. Probus Publishing.
+The application uses environment variables for database connectivity and AI configuration.
+
+Important configuration variables include:
+
+```env
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-4o-mini
+```
+
+Database configuration should match the settings in your local `.env.example` and Docker Compose configuration.
+
+**Security:** Never commit your actual `.env` file or expose API keys in source code.
+
+---
+
+## 14. Future Improvements
+
+The following improvements can extend the platform:
+
+- Complete the AI Copilot frontend and analytics context integration.
+- Add functional date-range filters.
+- Implement downloadable business reports.
+- Add automated data refresh and scheduled ETL execution.
+- Introduce role-based authentication and authorization.
+- Add caching with Redis for frequently requested analytics.
+- Introduce automated testing and CI/CD workflows.
+- Add advanced forecasting and customer churn analysis.
+- Improve observability, logging, and deployment infrastructure.
+
+---
+
+## Acknowledgements
+
+- [UCI Machine Learning Repository — Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii)
+- [FastAPI](https://fastapi.tiangolo.com/)
+- [React](https://react.dev/)
+- [PostgreSQL](https://www.postgresql.org/)
+- [OpenAI API](https://platform.openai.com/docs/)
+
+---
+
+\<p align="center"> Built with Python, FastAPI, React, PostgreSQL, and AI. \</p>
+
+\<p align="center"> \<strong>InsightPulse AI\</strong> \</p>
